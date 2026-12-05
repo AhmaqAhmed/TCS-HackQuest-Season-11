@@ -1,0 +1,36 @@
+note.txt
+==================
+
+Analyst log -- Threat Hunting Team, Case #HQ11-CLICKFIX
+
+03:12  A finance user filed a ticket: their browser 'froze' on a
+       Cloudflare 'Verify you are human' page, and a box told them to
+       press Win+R, paste, and hit Enter to 'finish the check'. They
+       did. Nothing obvious happened. That is exactly how ClickFix
+       wants it to feel -- the victim does the attacker's work by hand,
+       so nothing has to bypass a single security control.
+
+03:40  I pulled the site before our registrar killed the domain and
+       mirrored it offline for you. The 'captcha' never verifies
+       anything -- clicking it silently copies a one-line PowerShell
+       stager to the clipboard. That stager only downloads and runs
+       the real payload: Verification_Tool.ps1.
+
+04:05  I captured that payload too (it is in this archive). I cut the
+       final execution so it is SAFE to read, but I left the malware's
+       logic intact -- that is your job. The command-and-control host
+       is already dead, so the script can no longer phone home... but
+       the attacker was sloppy: everything it needed was shipped
+       alongside it. Nothing here is beyond your reach.
+
+A word of warning before you dig in: the attacker never left a tidy
+answer in the clear. What you recover has to be READ, with your own
+eyes -- a tool that only scrapes text will walk right past it.
+
+Find how it builds its key, decrypt the blob, and recover what the
+attacker was really trying to run.
+
+-- IR-07, Threat Hunting
+
+(Real ClickFix campaigns are active in the wild. Never paste a command
+ a web page tells you to run. You won't always get a warning like this.)
